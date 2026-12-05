@@ -1,0 +1,19 @@
+[Unit]
+Description=Notes API (Python)
+After=network.target
+
+[Service]
+User=notesapp
+WorkingDirectory=/opt/notes-api
+Environment=PORT=8000
+Environment=NOTES_DB=/opt/notes-api/data/notes.db
+ExecStart=/usr/bin/python3 /opt/notes-api/app.py
+Restart=always
+RestartSec=3
+# Basic hardening
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
